@@ -3,8 +3,26 @@
 Test utilities for checking that `@inbounds` at an indexing site removes the
 bounds checks of everything the indexing calls, and that removing them does not
 change any value. The package is meant for lazy array types, such as
-`LazyTensor` applications, where `A[I...]` calls through several layers of
-functions before it accesses the underlying data.
+applications of a `Diffinitive.LazyTensors.LazyTensor`, where `A[I...]` calls
+through several layers of functions before it accesses the underlying data.
+
+## Installation
+
+InboundsTesting.jl requires Julia 1.13 or later and is not available in Julia's
+General registry. The recommended installation method is to add the
+Diffinitive registry once, then add InboundsTesting by name in your project's
+active Julia environment.
+
+```text
+pkg> registry add https://github.com/Diffinitive/diffinitive_registry.git
+pkg> add InboundsTesting
+```
+
+Alternatively, install directly from the repository URL.
+
+```text
+pkg> add https://github.com/Diffinitive/InboundsTesting.jl.git
+```
 
 ## Usage
 
